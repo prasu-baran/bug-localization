@@ -22,7 +22,7 @@ OUT = os.path.join(ROOT, "docs", "ISBL_complete_documentation.pdf")
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 TITLE = "Statement-level bug localization (ISBL): complete project documentation"
 
-# (file, short description) in reading order; docs/architecture.md is empty and left out
+# (file, short description) in reading order
 DOCS = [
     ("docs/REPORT.md", "Illustrated report: pipelines, metrics with formulas, Lang-1 and Lang-2 results"),
     ("docs/experiments.md", "Experiments on Lang-1, Lang-2, Lang-3: IR models, SFL formulas, hybrid ranking"),
@@ -139,7 +139,7 @@ def build_html(start_pages=None):
              '<table><tr><th>#</th><th>Document</th><th>Source file</th><th>Page</th></tr>%s</table>'
              '<div class="note">All documents of the repository are combined in this order. Status: the pipeline works end to end and is '
              'tested, the paper\'s own results are <b>not</b> reproduced (3 of 373 bugs run). '
-             'docs/architecture.md is empty and not included.</div></section>' % (html.escape(TITLE), today, "".join(rows)))
+             '</div></section>' % (html.escape(TITLE), today, "".join(rows)))
     parts = [cover]
     for i, (rel, _) in enumerate(DOCS, start=1):
         parts.append('<section class="doc"><span class="marker">DOCSTART-%d</span>%s</section>' % (i, md_to_html(rel)))
